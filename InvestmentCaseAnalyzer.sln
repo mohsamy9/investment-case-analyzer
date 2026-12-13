@@ -13,6 +13,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9975AEFB
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CaseAnalyzer.Tests", "tests\CaseAnalyzer.Tests\CaseAnalyzer.Tests.csproj", "{87AE353D-188B-497D-AAC2-4C2C044935B4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CaseAnalyzer.Wasm", "src\CaseAnalyzer.Wasm\CaseAnalyzer.Wasm.csproj", "{86C34738-0095-44AC-A501-B2E625CAA54F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -34,10 +36,15 @@ Global
 		{87AE353D-188B-497D-AAC2-4C2C044935B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{87AE353D-188B-497D-AAC2-4C2C044935B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{87AE353D-188B-497D-AAC2-4C2C044935B4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86C34738-0095-44AC-A501-B2E625CAA54F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86C34738-0095-44AC-A501-B2E625CAA54F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86C34738-0095-44AC-A501-B2E625CAA54F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86C34738-0095-44AC-A501-B2E625CAA54F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{EF7A784D-25AB-4B4A-BA78-5E515F571A96} = {AF8E24C0-BAAE-41DA-9CDF-7ECD828A87F5}
 		{01572DF8-F92B-447E-8380-015B43DCBC98} = {AF8E24C0-BAAE-41DA-9CDF-7ECD828A87F5}
 		{87AE353D-188B-497D-AAC2-4C2C044935B4} = {9975AEFB-B1E2-472B-80E9-36A584F988B1}
+		{86C34738-0095-44AC-A501-B2E625CAA54F} = {AF8E24C0-BAAE-41DA-9CDF-7ECD828A87F5}
 	EndGlobalSection
 EndGlobal
