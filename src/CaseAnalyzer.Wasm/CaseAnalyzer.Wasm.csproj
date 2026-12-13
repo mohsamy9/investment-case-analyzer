@@ -17,10 +17,19 @@
     <ProjectReference Include="..\CaseAnalyzer.Core\CaseAnalyzer.Core.csproj" />
   </ItemGroup>
 
-  <!-- Files identical to the server version are linked, not copied. index.html and app.js differ. -->
+  <!--
+    Files identical to the server version are copied from CaseAnalyzer.Web at build time (and ignored by Git),
+    because linked files are not served by "dotnet run". index.html and app.js differ.
+  -->
   <ItemGroup>
-    <Content Include="..\CaseAnalyzer.Web\wwwroot\app.css" Link="wwwroot\app.css" />
-    <Content Include="..\CaseAnalyzer.Web\wwwroot\lib\**" Link="wwwroot\lib\%(RecursiveDir)%(Filename)%(Extension)" />
+    <SharedWebFile Include="..\CaseAnalyzer.Web\wwwroot\app.css" />
+    <SharedWebFile Include="..\CaseAnalyzer.Web\wwwroot\lib\**" TargetFolder="lib\" />
+    <Content Remove="wwwroot\app.css;wwwroot\lib\**" />
+    <Content Include="@(SharedWebFile->'wwwroot\%(TargetFolder)%(RecursiveDir)%(Filename)%(Extension)')" />
   </ItemGroup>
+
+  <Target Name="CopySharedWebFiles" BeforeTargets="AssignTargetPaths;ResolveProjectStaticWebAssets;BeforeBuild">
+    <Copy SourceFiles="@(SharedWebFile)" DestinationFiles="@(SharedWebFile->'wwwroot\%(TargetFolder)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>

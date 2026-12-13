@@ -6,3 +6,7 @@ obj/
 out/
 .vercel/
 .env*
+
+# Copied from CaseAnalyzer.Web at build time
+src/CaseAnalyzer.Wasm/wwwroot/app.css
+src/CaseAnalyzer.Wasm/wwwroot/lib/
