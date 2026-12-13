@@ -6,6 +6,8 @@ A C# engine and dashboard to evaluate an investment business case: **NPV, IRR, p
 
 It started from a business case I built in Excel during my engineering studies (a telecom operator investing in an international voice switch). The engine reproduces the workbook to the cent, and porting it to code revealed two errors in the original spreadsheet. See the [analysis notes](docs/analysis-notes.md).
 
+**[Live demo](https://investment-case-analyzer.vercel.app)**: the engine runs in your browser, nothing to install.
+
 ![Dashboard](docs/dashboard.png)
 
 ## Features
