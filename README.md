@@ -1,5 +1,7 @@
 # Investment Case Analyzer
 
+[![Tests](https://github.com/mohsamy9/investment-case-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/mohsamy9/investment-case-analyzer/actions/workflows/tests.yml)
+
 A C# engine and dashboard to evaluate an investment business case: **NPV, IRR, payback**, then **sensitivity analysis, breakeven points, scenarios and Monte Carlo simulation**, to measure how much the decision depends on the assumptions.
 
 It started from a business case I built in Excel during my engineering studies (a telecom operator investing in an international voice switch). The engine reproduces the workbook to the cent, and porting it to code revealed two errors in the original spreadsheet. See the [analysis notes](docs/analysis-notes.md).
@@ -24,6 +26,7 @@ It started from a business case I built in Excel during my engineering studies (
 | Engine | `CaseAnalyzer.Core` class library, no external dependency; cases stored as JSON resources |
 | Algorithms | IRR by Newton-Raphson with bisection fallback; breakeven by bisection; inverse-transform sampling for Monte Carlo |
 | Web | ASP.NET Core Minimal API + static dashboard (Chart.js, bundled locally) |
+| Browser version | Blazor WebAssembly (.NET 8): same engine and dashboard, no server |
 | Tests | xUnit: Excel reconciliation, financial maths, risk analysis |
 
 ## Run it
@@ -40,7 +43,25 @@ Open the URL shown in the console.
 dotnet test
 ```
 
+## Run in the browser (WebAssembly)
+
+`CaseAnalyzer.Wasm` runs the same C# engine inside the browser, so the dashboard can be hosted as static files. JavaScript calls .NET directly instead of the API, with the same JSON requests and responses.
+
+```bash
+dotnet run --project src/CaseAnalyzer.Wasm
+```
+
+To build the static site (no extra workload needed), then serve `out/wwwroot` with any static file server:
+
+```bash
+dotnet publish src/CaseAnalyzer.Wasm -c Release -o out
+```
+
+`vercel.json` runs this same command on Vercel, after installing the .NET 8 SDK.
+
 ## API
+
+Served by `CaseAnalyzer.Web`.
 
 | Method | Route | Description |
 |---|---|---|
@@ -61,6 +82,7 @@ src/
   CaseAnalyzer.Core/     Business case model, cash-flow model, metrics, risk analysis
     Cases/               telecom-switch.json (corrected), telecom-switch-excel.json (as in the workbook)
   CaseAnalyzer.Web/      Minimal API and dashboard (wwwroot)
+  CaseAnalyzer.Wasm/     The same dashboard with the engine compiled for the browser (static site)
 tests/
   CaseAnalyzer.Tests/    Excel reconciliation, metrics and risk tests
 docs/
