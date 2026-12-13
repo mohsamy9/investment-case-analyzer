@@ -1,0 +1,197 @@
+{
+  "name": "International voice switch",
+  "description": "Telecom operator investing in a switch abroad to sell international voice services. 10-year business case.",
+  "years": 10,
+  "discountRate": 0.1,
+  "taxRate": 0.28,
+  "trafficMinutes": [
+    120000000.0,
+    200000000.0,
+    300000000.0,
+    400000000.0,
+    500000000.0,
+    600000000.0,
+    700000000.0,
+    800000000.0,
+    900000000.0,
+    1000000000.0
+  ],
+  "localTrafficShare": 0.5,
+  "localPricePerMinute": {
+    "start": 0.03,
+    "annualChange": -0.04
+  },
+  "internationalPricePerMinute": {
+    "start": 0.05,
+    "annualChange": -0.04
+  },
+  "interconnectCostPerMinute": {
+    "start": 0.01,
+    "annualChange": -0.06
+  },
+  "capex": [
+    {
+      "name": "Hardware",
+      "amounts": [
+        3000000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Software",
+      "amounts": [
+        500000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Interface cards",
+      "amounts": [
+        0,
+        0,
+        0,
+        0,
+        1000000,
+        1000000,
+        1000000,
+        1000000,
+        1000000,
+        1000000,
+        0
+      ]
+    },
+    {
+      "name": "Licence",
+      "amounts": [
+        4000000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depreciation": [
+    0,
+    600000,
+    600000,
+    600000,
+    600000,
+    700000,
+    800000,
+    900000,
+    1000000,
+    1100000,
+    1200000
+  ],
+  "fixedOpex": [
+    {
+      "name": "Maintenance",
+      "amounts": [
+        0,
+        0,
+        350000,
+        350000,
+        350000,
+        350000,
+        350000,
+        350000,
+        350000,
+        350000,
+        350000
+      ]
+    },
+    {
+      "name": "Hosting",
+      "amounts": [
+        300000,
+        300000,
+        300000,
+        300000,
+        300000,
+        300000,
+        300000,
+        300000,
+        300000,
+        300000,
+        300000
+      ]
+    },
+    {
+      "name": "Installation",
+      "amounts": [
+        250000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Application fees",
+      "amounts": [
+        80000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "operationsCost": {
+    "start": 240000,
+    "annualChange": -0.04
+  },
+  "gnaShareOfSales": 0.15,
+  "cardsPerMillionMinutes": 2,
+  "links": [
+    {
+      "name": "Local links",
+      "costPerCard": 3000,
+      "shareOfCards": 0.25,
+      "annualChange": -0.06
+    },
+    {
+      "name": "International links",
+      "costPerCard": 10000,
+      "shareOfCards": 0.75,
+      "annualChange": -0.04
+    }
+  ]
+}
